@@ -1,0 +1,184 @@
+.selling {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(110px, 9vw, 170px) clamp(20px, 3.7vw, 64px) clamp(90px, 8vw, 150px);
+  background: linear-gradient(180deg, #0d120e 0, var(--sec-bg) 260px);
+}
+
+/* Orqa fondagi suzuvchi yorug'lik */
+.selling::before,
+.selling::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.selling::before {
+  width: 520px;
+  height: 520px;
+  top: 20%;
+  left: -180px;
+  background: radial-gradient(circle, rgba(63, 191, 106, 0.18), transparent 70%);
+  animation: sellGlow 14s ease-in-out infinite alternate;
+}
+
+.selling::after {
+  width: 560px;
+  height: 560px;
+  bottom: 5%;
+  right: -200px;
+  background: radial-gradient(circle, rgba(120, 200, 90, 0.14), transparent 70%);
+  animation: sellGlow 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes sellGlow {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(60px, -40px) scale(1.2); }
+}
+
+.selling > * {
+  position: relative;
+  z-index: 1;
+}
+
+.selling__title {
+  margin-bottom: clamp(100px, 9vw, 160px);
+}
+
+/* 3 ustun: 1728px da karta 512px, oraliq 32px */
+.selling__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: clamp(16px, 1.85vw, 32px);
+  row-gap: clamp(100px, 8vw, 140px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ===== Karta (Figma: 512 x ~631, gul tashqariga chiqib turadi) ===== */
+.selling__card {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 512 / 631;
+  border-radius: 21% / 17%;
+  padding: 0 12% 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+}
+
+.selling__card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(139, 226, 139, 0.45);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(63, 191, 106, 0.15);
+}
+
+.selling__card.is-in:nth-child(3n + 2) { animation-delay: 0.12s; }
+.selling__card.is-in:nth-child(3n)     { animation-delay: 0.24s; }
+
+/* Gul: kartaning ustida, eni bo'yicha to'liq */
+.selling__img {
+  position: absolute;
+  left: -10%;
+  padding-bottom: 40px;
+  width: 512px;
+  height: 757px;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 22px rgba(0, 0, 0, 0.5));
+  animation: sellFloat 5s ease-in-out infinite;
+  transition: scale 0.5s ease, rotate 0.5s ease;
+}
+
+.selling__card:nth-child(even) .selling__img {
+  animation-delay: -2.2s;
+}
+
+.selling__card:hover .selling__img {
+  scale: 1.07;
+  rotate: -2deg;
+}
+
+@keyframes sellFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+
+/* ===== Matn ===== */
+.selling__card h3 {
+  font-size: clamp(17px, 5.4cqw, 32px);
+  font-weight: 400;
+  margin-bottom: 4cqw;
+  color: #eef2ee;
+}
+
+.selling__card p {
+  max-width: 88%;
+  font-size: clamp(12px, 3.7cqw, 20px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 6cqw;
+}
+
+.selling__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.selling__bottom strong {
+  font-size: clamp(17px, 5.4cqw, 32px);
+  font-weight: 400;
+}
+
+.selling__cart {
+  width: clamp(38px, 10cqw, 54px);
+  height: clamp(38px, 10cqw, 54px);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.selling__cart:hover {
+  background: #22c55e;
+  border-color: #22c55e;
+  transform: translateY(-3px) rotate(-8deg);
+  box-shadow: 0 10px 24px rgba(34, 197, 94, 0.4);
+}
+
+/* ===== Planshet / telefon ===== */
+@media (max-width: 1100px) {
+  .selling__grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 24px;
+  }
+
+  .selling__card.is-in:nth-child(3n + 2),
+  .selling__card.is-in:nth-child(3n) {
+    animation-delay: 0s;
+  }
+
+  .selling__card.is-in:nth-child(even) {
+    animation-delay: 0.12s;
+  }
+}
+
+@media (max-width: 640px) {
+  .selling__grid {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+  }
+
+  .selling__card.is-in:nth-child(even) {
+    animation-delay: 0s;
+  }
+}

@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  /* Hero + Our orqasidagi rasm (1728 x 2631) */
+  --bg-image: url("./assets/img.svg");
+  /* Pastki bo'limlarning oddiy yashil foni */
+  --sec-bg: #1a231b;
+  --sec-bg-2: #222c21;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--sec-bg);
+  color: #fff;
+}
+
+.plant-app {
+  overflow-x: hidden;
+  background: var(--sec-bg);
+}
+
+.plant-top {
+  position: relative;
+  min-height: max(100vh, calc(120vw * 1.5226));
+  background-color: #0d120e;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.plant-top > section,
+.plant-app > section {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .plant-top {
+    min-height: 100vh;
+  }
+}
+
+/* ===== Umumiy shisha (glass) va tugma ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 8px;
+  padding: 12px 34px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: #fff;
+  color: #0b140e;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Rasm topilmasa alt-yozuv chiqmasin */
+.is-broken {
+  visibility: hidden;
+}
+
+/* ===== Bo'lim sarlavhasi (chap-pastda va o'ng-tepada burchak) ===== */
+.sec-title {
+  text-align: center;
+}
+
+.sec-title span {
+  display: inline-block;
+  position: relative;
+  padding: 10px clamp(24px, 2.2vw, 38px);
+  font-size: clamp(26px, 2.9vw, 50px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.sec-title span::before,
+.sec-title span::after {
+  content: "";
+  position: absolute;
+  width: clamp(26px, 2.6vw, 46px);
+  height: 62%;
+  border: 2px solid #7fd35a;
+  animation: titlePulse 3s ease-in-out infinite;
+}
+
+.sec-title span::before {
+  left: 0;
+  bottom: 0;
+  border-top: none;
+  border-right: none;
+  border-radius: 0 0 0 14px;
+}
+
+.sec-title span::after {
+  right: 0;
+  top: 0;
+  border-bottom: none;
+  border-left: none;
+  border-radius: 0 14px 0 0;
+  animation-delay: -1.5s;
+}
+
+@keyframes titlePulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+/* ===== Skroll bo'lganda paydo bo'lish (hamma yangi bo'limlarda) ===== */
+[data-reveal] {
+  opacity: 0;
+}
+
+[data-reveal].is-in {
+  opacity: 1;
+  animation: revealUp 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; }
+  [data-reveal].is-in { animation: none; }
+}

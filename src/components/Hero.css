@@ -1,0 +1,291 @@
+.hero {
+  position: relative;
+  min-height: max(100vh, 780px);
+  padding: 150px 5vw 80px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.hero__content {
+  max-width: min(46vw, 860px);
+  animation: fadeUp 1s ease 0.2s both;
+}
+
+.hero__title {
+  font-size: clamp(44px, 6.4vw, 118px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #e8ece9;
+}
+
+.hero__title span {
+  background: linear-gradient(90deg, #9df29d, #3fbf6a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__text {
+  margin-top: 18px;
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 34em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.hero__buttons {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero__demo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hero__demo-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.hero__demo-icon::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  animation: ripple 2s ease-out infinite;
+}
+
+.hero__demo:hover .hero__demo-icon {
+  transform: scale(1.1);
+}
+
+@keyframes ripple {
+  from { transform: scale(1); opacity: 0.8; }
+  to   { transform: scale(1.7); opacity: 0; }
+}
+
+
+
+.hero__review {
+  position: absolute;
+  left: 5vw;
+  bottom: 7vh;
+  margin-top: 40px;
+  width: 309px;
+  height: 167px;
+  padding: 22px;
+  border-radius: 28px;
+  animation: fadeUp 1s ease 0.9s both;
+  transition: transform 0.4s ease;
+}
+
+.hero__review:hover {
+  transform: translateY(-6px);
+}
+
+.hero__review-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.hero__review-top img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #2f4a37;
+}
+
+.hero__review-top h4 {
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: lowercase;
+}
+
+.hero__stars {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.hero__review p {
+  font-size: clamp(12px, 0.85vw, 14px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* O'ng tomondagi gul kartasi */
+.hero__card {
+  position: absolute;
+  right: 5vw;
+
+  width:412px;
+  height: 544px;
+  aspect-ratio: 4 / 5;
+  border-radius: clamp(40px, 3.4vw, 60px);
+  padding: clamp(22px, 1.8vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  animation: fadeLeft 1s ease 0.5s both;
+}
+
+/* Gul: kartadan kengroq, yuqoriga chiqib turadi */
+.hero__card-img {
+  position: absolute;
+  left: 50%;
+  
+  width: 459px;
+  height: 700px;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 28px 28px rgba(0, 0, 0, 0.55));
+  animation: plantIn 0.7s ease both, sway 6s ease-in-out 0.7s infinite;
+}
+
+.hero__card-info {
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero__card-info span {
+  font-size: clamp(13px, 0.95vw, 16px);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero__card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 20px;
+}
+
+.hero__card-row h3 {
+  font-size: clamp(22px, 1.7vw, 30px);
+  font-weight: 400;
+}
+
+.hero__card-row button {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.hero__card-row button:hover {
+  transform: translateX(5px);
+  color: #8be28b;
+}
+
+.hero__buy {
+  align-self: flex-start;
+  padding: 10px 32px;
+  font-size: clamp(14px, 1vw, 17px);
+}
+
+.hero__dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.hero__dots span {
+  width: 6px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero__dots span.active {
+  width: 20px;
+  background: #fff;
+}
+
+/* Animatsiyalar */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+  50%      { transform: translateX(-50%) rotate(2deg) translateY(-8px); }
+}
+
+@keyframes plantIn {
+  from { opacity: 0; transform: translateX(-50%) scale(0.8) translateY(30px); }
+  to   { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 130px;
+    gap: 40px;
+  }
+
+  .hero__content {
+    max-width: 100%;
+  }
+
+  .hero__card,
+  .hero__review {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+
+  .hero__card {
+    width: min(360px, 82vw);
+    margin: 150px auto 0;
+  }
+
+  .hero__review {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .hero__badge {
+    display: none;
+  }
+}

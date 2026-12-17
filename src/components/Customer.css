@@ -1,0 +1,167 @@
+.customer {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(80px, 7vw, 140px) clamp(20px, 3.7vw, 64px) clamp(90px, 8vw, 150px);
+  background: var(--sec-bg);
+}
+
+.customer::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: 10%;
+  left: 50%;
+  margin-left: -300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(63, 191, 106, 0.13), transparent 70%);
+  pointer-events: none;
+  animation: custGlow 16s ease-in-out infinite alternate;
+}
+
+@keyframes custGlow {
+  from { transform: translateX(-120px) scale(1); }
+  to   { transform: translateX(120px) scale(1.2); }
+}
+
+.customer > * {
+  position: relative;
+  z-index: 1;
+}
+
+.customer__title {
+  margin-bottom: clamp(70px, 7vw, 130px);
+}
+
+.customer__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: clamp(16px, 1.85vw, 32px);
+  row-gap: 32px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ===== Karta (Figma: ~512 x 470) ===== */
+.customer__card {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 412 / 320;
+  border-radius: 21% / 23%;
+  padding: 0 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+}
+
+.customer__card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(139, 226, 139, 0.45);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(63, 191, 106, 0.15);
+}
+
+.customer__card.is-in:nth-child(2) { animation-delay: 0.12s; }
+.customer__card.is-in:nth-child(3) { animation-delay: 0.24s; }
+
+/* Bezak qo'shtirnoq */
+.customer__quote {
+  position: absolute;
+  top: 9%;
+  right: 9%;
+  width: clamp(36px, 14cqw, 72px);
+  height: clamp(36px, 14cqw, 72px);
+  color: #8be28b;
+  opacity: 0.1;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.customer__card:hover .customer__quote {
+  opacity: 0.22;
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.customer__head {
+  display: flex;
+  align-items: center;
+  gap: 5cqw;
+  margin-bottom: 9cqw;
+}
+
+.customer__avatar {
+  width: clamp(48px, 18cqw, 96px);
+  height: clamp(48px, 18cqw, 96px);
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #2f4a37;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.customer__card:hover .customer__avatar {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 5px rgba(139, 226, 139, 0.2), 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.customer__head h3 {
+  font-size: clamp(18px, 7.2cqw, 36px);
+  font-weight: 600;
+  margin-bottom: 1.5cqw;
+}
+
+.customer__stars {
+  display: flex;
+  gap: 1cqw;
+}
+
+.customer__stars svg {
+  width: clamp(12px, 4.6cqw, 24px);
+  height: clamp(12px, 4.6cqw, 24px);
+}
+
+/* Yulduzlar birin-ketin chiqadi */
+.customer__card.is-in .customer__stars svg {
+  animation: starPop 0.5s ease backwards;
+}
+
+.customer__card.is-in .customer__stars svg:nth-child(1) { animation-delay: 0.45s; }
+.customer__card.is-in .customer__stars svg:nth-child(2) { animation-delay: 0.53s; }
+.customer__card.is-in .customer__stars svg:nth-child(3) { animation-delay: 0.61s; }
+.customer__card.is-in .customer__stars svg:nth-child(4) { animation-delay: 0.69s; }
+.customer__card.is-in .customer__stars svg:nth-child(5) { animation-delay: 0.77s; }
+
+@keyframes starPop {
+  from { opacity: 0; transform: scale(0) rotate(-90deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.customer__card p {
+  font-size: clamp(12px, 4.1cqw, 20px);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 1100px) {
+  .customer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 24px;
+  }
+
+  .customer__card.is-in:nth-child(3) {
+    animation-delay: 0s;
+  }
+}
+
+@media (max-width: 640px) {
+  .customer__grid {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+  }
+
+  .customer__card.is-in:nth-child(2) {
+    animation-delay: 0s;
+  }
+}

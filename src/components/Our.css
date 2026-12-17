@@ -1,0 +1,195 @@
+.our {
+  position: relative;
+  padding: 70px 5vw 160px;
+}
+
+.our__heading {
+  text-align: center;
+  margin-bottom: clamp(110px, 9vw, 170px);
+}
+
+.our__heading span {
+  display: inline-block;
+  position: relative;
+  padding: 8px 22px;
+  font-size: clamp(26px, 2.6vw, 46px);
+  font-weight: 600;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.our__heading span::before,
+.our__heading span::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 100%;
+  border: 1px solid rgba(139, 226, 139, 0.7);
+  animation: framePulse 3s ease-in-out infinite;
+}
+
+.our__heading span::before {
+  left: 0;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+}
+
+.our__heading span::after {
+  right: 0;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+}
+
+@keyframes framePulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+
+.our__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(100px, 9vw, 150px);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Karta */
+.our__card {
+  position: relative;
+  min-height: clamp(250px, 18vw, 320px);
+  border-radius: clamp(60px, 6vw, 110px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px clamp(40px, 5vw, 90px);
+  height: 400px;
+  opacity: 0;
+  transform: translateY(70px);
+  transition: opacity 0.9s ease, transform 0.9s ease, box-shadow 0.4s ease;
+}
+
+.our__card--reverse {
+  justify-content: flex-start;
+}
+
+.our__card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.our__card:hover {
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(63, 191, 106, 0.15);
+}
+
+/* Gul: kartadan katta, yuqoriga chiqib turadi */
+.our__img {
+  position: absolute;
+  left: 1%;
+  top: -60%;
+  width: 601px;
+  height: 732px;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.55));
+  animation: floatImg 5s ease-in-out infinite;
+  transition: scale 0.4s ease;
+}
+
+.our__card--reverse .our__img {
+  left: auto;
+  right: 3%;
+  animation-delay: -2s;
+}
+
+.our__card:hover .our__img {
+  scale: 1.06;
+}
+
+@keyframes floatImg {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+/* Matn */
+.our__info {
+  width: 50%;
+  max-width: 520px;
+}
+
+.our__info h3 {
+  font-size: clamp(20px, 1.6vw, 28px);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.our__info p {
+  font-size: clamp(12.5px, 0.95vw, 15px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 16px;
+}
+
+.our__info strong {
+  display: block;
+  font-size: clamp(20px, 1.6vw, 28px);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.our__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.our__actions .btn-outline {
+  padding: 10px 36px;
+  font-size: clamp(14px, 1vw, 17px);
+}
+
+.our__cart {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.our__cart:hover {
+  background: #22c55e;
+  border-color: #22c55e;
+  transform: translateY(-2px) rotate(-8deg);
+}
+
+/* Telefon / planshet */
+@media (max-width: 800px) {
+  .our__card,
+  .our__card--reverse {
+    flex-direction: column;
+    justify-content: flex-start;
+    border-radius: 44px;
+    padding: 190px 28px 34px;
+    margin-top: 40px;
+  }
+
+  .our__img,
+  .our__card--reverse .our__img {
+    left: 50%;
+    right: auto;
+    top: -70px;
+    width: 80%;
+    height: 250px;
+    transform: translateX(-50%);
+    animation: none;
+  }
+
+  .our__info {
+    width: 100%;
+  }
+}
